@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MONA 刘璐 | 香港财富与教育规划</title>
+<style>
+/* ===== 全局重置 & 基础样式 ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  transition: all 0.3s ease;
+}
+body {
+  background: #f5f5f7;
+  color: #1d1d1f;
+  padding: 16px 16px 80px 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+/* 页面切换样式 */
+.page {
+  display: none;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.page.active {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+/* ===== 主页顶部个人介绍 ===== */
+.header {
+  margin-bottom: 28px;
+  text-align: center;
+}
+.header .avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #D92B4B, #e64560);
+  margin: 0 auto 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(217, 43, 75, 0.2);
+}
+.header .avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.header .name {
+  font-size: 26px;
+  font-weight: 700;
+  color: #D92B4B;
+  margin-bottom: 6px;
+}
+.header .name span {
+  color: #333;
+}
+.header .title {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+.header .divider {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #D92B4B, transparent);
+  margin-bottom: 20px;
+}
+.header .profile-list {
+  font-size: 13px;
+  line-height: 2.3;
+  color: #333;
+  text-align: left;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 0 25px;
+}
+.header .profile-list li {
+  list-style: none;
+  padding-left: 22px;
+  position: relative;
+  margin-bottom: 5px;
+}
+.header .profile-list li::before {
+  content: "●";
+  color: #D92B4B;
+  position: absolute;
+  left: 0;
+}
+/* ===== 标题样式（通用） ===== */
+.section-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.section-title::before {
+  content: "";
+  width: 4px;
+  height: 20px;
+  background: #D92B4B;
+  border-radius: 2px;
+}
+/* 主页分隔线 */
+.home-divider {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #D92B4B, transparent);
+  margin-bottom: 20px;
+}
+/* ===== 主页卡片布局 ===== */
+.card-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 20px 16px;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+.card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(217, 43, 75, 0.02);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+.card:active::after {
+  opacity: 1;
+}
+.card.main {
+  background: linear-gradient(180deg, #fff, #fef0f2);
+  border: 1px solid #f8d1d8;
+}
+.card .icon {
+  font-size: 26px;
+  margin-bottom: 10px;
+  color: #D92B4B;
+}
+.card.main .icon {
+  font-size: 30px;
+}
+.card h3 {
+  font-size: 17px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 6px;
+}
+.card p {
+  font-size: 12px;
+  color: #888;
+  line-height: 1.4;
+}
+/* ===== 保险分页折叠卡片样式 ===== */
+.fold-card {
+  background: #ffffff;
+  border-radius: 12px;
+  margin-bottom: 8px;
+  border: 1px solid #f0f0f0;
+  overflow: hidden;
+}
+.fold-btn {
+  width: 100%;
+  padding: 14px 16px;
+  background: #ffffff;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}
+.fold-btn-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.fold-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #fef2f4;
+  color: #D92B4B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+.fold-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1d1d1f;
+}
+.fold-arrow {
+  color: #8e8e93;
+  font-size: 16px;
+  transition: transform 0.3s ease;
+}
+.fold-btn[aria-expanded="true"] .fold-arrow {
+  transform: rotate(90deg);
+  color: #D92B4B;
+}
+.fold-content {
+  display: none;
+  padding: 0 16px 16px 16px;
+  border-top: 1px solid #f5f5f7;
+}
+/* 大白话解释 */
+.simple-desc {
+  font-size: 14px;
+  color: #D92B4B;
+  background: #fef2f4;
+  padding: 10px 14px;
+  border-radius: 10px;
+  margin: 12px 0;
+  font-weight: 500;
+  white-space: normal;
+}
+/* 核心优势列表 */
+.feature-list {
+  margin-bottom: 12px;
+}
+.feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 14px;
+  color: #3a3a3c;
+  margin-bottom: 8px;
+  white-space: normal;
+}
+.feature-item:last-child {
+  margin-bottom: 0;
+}
+.feature-dot {
+  color: #D92B4B;
+  font-weight: bold;
+  font-size: 16px;
+  width: 14px;
+  flex-shrink: 0;
+  text-align: center;
+}
+/* 对比表格 */
+.compare-table {
+  background: #fff;
+  border-radius: 10px;
+  padding: 12px;
+  margin: 12px 0;
+  border: 1px solid #f0f0f0;
+}
+.compare-row {
+  display: flex;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+.compare-row:last-child {
+  border-bottom: none;
+}
+.compare-label {
+  width: 40px;
+  color: #666;
+  font-size: 12px;
+  text-align: center;
+}
+.compare-hk {
+  flex: 1;
+  color: #D92B4B;
+  font-weight: 600;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.compare-sep {
+  width: 1px;
+  height: 20px;
+  background: #e0e0e0;
+  margin: 0 8px;
+}
+.compare-mainland {
+  flex: 1;
+  color: #888;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.compare-note {
+  font-size: 11px;
+  color: #999;
+  text-align: center;
+  margin-top: 6px;
+}
+/* 案例按钮 */
+.case-btn {
+  background: #ffffff;
+  border: 1px solid #D92B4B;
+  border-radius: 24px;
+  padding: 10px 14px;
+  width: 100%;
+  font-size: 14px;
+  color: #D92B4B;
+  font-weight: 500;
+  cursor: pointer;
+  margin: 12px 0 8px;
+}
+.case-btn:hover {
+  background: #fef2f4;
+}
+.case-btn[aria-expanded="true"] {
+  background: #D92B4B;
+  color: white;
+}
+/* 案例内容 */
+.case-content {
+  display: none;
+  margin-top: 8px;
+  padding: 12px;
+  background: #fef2f4;
+  border-radius: 10px;
+  font-size: 14px;
+  color: #1d1d1f;
+  line-height: 1.6;
+  opacity: 0;
+  transform: translateY(5px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.case-content.show {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+.case-content p {
+  margin-bottom: 8px;
+}
+.case-content p:last-child {
+  margin-bottom: 0;
+}
+.case-content strong {
+  color: #D92B4B;
+  font-weight: 600;
+}
+
+/* ===== 其他页面通用样式 ===== */
+.content-page h2 {
+  font-size: 19px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.content-page h2::before {
+  content: "";
+  width: 4px;
+  height: 19px;
+  background: #D92B4B;
+  border-radius: 2px;
+}
+.content-page .divider {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #D92B4B, transparent);
+  margin-bottom: 18px;
+}
+/* 项目卡片 */
+.item {
+  background: #fff;
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.item:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+.item h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 10px;
+}
+.item p {
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+/* 按钮样式 */
+.btn-primary, .btn-secondary, .back {
+  border: none;
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 15px;
+  cursor: pointer;
+  font-weight: 500;
+  width: 100%;
+  margin: 8px 0;
+}
+.btn-primary {
+  background: #D92B4B;
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(217, 43, 75, 0.15);
+}
+.btn-primary:hover {
+  background: #c22542;
+}
+.btn-secondary {
+  background: #fff;
+  color: #D92B4B;
+  border: 1px solid #D92B4B;
+}
+.btn-secondary:hover {
+  background: #fef0f2;
+}
+.back {
+  background: linear-gradient(135deg, #D92B4B, #e64560);
+  color: #fff;
+  margin-top: 24px;
+  box-shadow: 0 3px 8px rgba(217, 43, 75, 0.2);
+}
+/* 展开内容样式 */
+.detail, .sub-detail {
+  display: none;
+  margin-top: 12px;
+  padding: 14px;
+  background: #fef0f2;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #333;
+  opacity: 0;
+  transform: translateY(5px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.detail.show, .sub-detail.show {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+.sub-detail {
+  padding-left: 10px;
+  background: #fcf5f6;
+}
+/* 案例卡片 */
+.case-card {
+  background: #fef0f2;
+  border-radius: 10px;
+  padding: 14px;
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #333;
+}
+.case-card .highlight {
+  color: #D92B4B;
+  font-weight: 600;
+}
+/* 案例分隔线 */
+.case-divider {
+  height: 1px;
+  background: #f0d0d6;
+  margin: 16px 0;
+}
+/* 续签方式标注 */
+.renewal-note {
+  font-size: 12px;
+  color: #888;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed #f0f0f0;
+}
+/* 对比表格（完整） */
+.table-responsive {
+  overflow-x: auto;
+  margin: 20px 0;
+}
+.compare-full-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  font-size: 11px;
+}
+.compare-full-table th, .compare-full-table td {
+  padding: 8px 4px;
+  text-align: left;
+  border-bottom: 1px solid #fef0f2;
+  vertical-align: middle;
+}
+.compare-full-table th {
+  background: #fef0f2;
+  color: #D92B4B;
+  font-weight: 600;
+  font-size: 10px;
+}
+.compare-full-table tr:last-child td {
+  border-bottom: none;
+}
+.compare-full-table .easy {
+  color: #4CAF50;
+  font-weight: 600;
+}
+.compare-full-table .medium {
+  color: #FF9800;
+  font-weight: 600;
+}
+.compare-full-table .hard {
+  color: #F44336;
+  font-weight: 600;
+}
+/* 院校列表 */
+.uni-list {
+  column-count: 2;
+  column-gap: 16px;
+}
+/* 底部导航 */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #fff;
+  padding: 10px;
+  box-shadow: 0 -2px 8px rgba(0,0,0,0.05);
+  z-index: 999;
+  display: flex;
+  justify-content: center;
+}
+.contact-btn, .home-btn, .back-btn {
+  background: linear-gradient(135deg, #D92B4B, #e64560);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 30px;
+  font-size: 15px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+}
+/* 微信联系方式 */
+.wechat-info {
+  position: fixed;
+  bottom: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 14px;
+  color: #333;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: #fef2f4;
+  border-radius: 8px;
+  border: 1px solid #f8d1d8;
+  z-index: 998;
+}
+.wechat-info.show {
+  display: flex;
+}
+.wechat-info strong {
+  color: #D92B4B;
+}
+
+/* ===== 响应式适配 ===== */
+@media (min-width: 768px) {
+  body {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 24px 24px 80px 24px;
+  }
+  .card-grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .card {
+    width: calc(50% - 8px);
+  }
+  .header .profile-list {
+    padding: 0 40px;
+    max-width: 480px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- 主页 -->
+<div id="homePage" class="page active">
+  <div class="header">
+    <div class="avatar">
+      <img src="portrait.jpg" alt="MONA 刘璐 头像">
+    </div>
+    <div class="name">MONA <span>刘璐</span></div>
+    <div class="title">赴港业务一条龙 | 香港财富与教育规划顾问</div>
+    <div class="divider"></div>
+    <ul class="profile-list">
+      <li>美国爱荷华州立大学本科</li>
+      <li>香港大学硕士（Distinction荣誉毕业）</li>
+      <li>香港友邦财富策划顾问</li>
+      <li>香港保险从业资格（IIQE）持证人</li>
+      <li>八年名校一线教师</li>
+      <li>来港家庭子女升学规划师</li>
+    </ul>
+  </div>
+  <div class="section-title">我能为你做什么</div>
+  <div class="home-divider"></div>
+  <div class="card-grid">
+    <div class="card main" role="button" aria-label="查看香港保险服务" onclick="switchPage('insurancePage')">
+      <div class="icon">📜</div>
+      <h3>香港保险</h3>
+      <p>重疾险 | 储蓄险 | 医疗险 | 教育金</p>
+    </div>
+    <div class="card" role="button" aria-label="查看香港身份规划服务" onclick="switchPage('idPage')">
+      <div class="icon">🪪</div>
+      <h3>香港身份规划</h3>
+      <p>优才 | 高才 | 专才 | 投资移民 | 全家规划</p>
+    </div>
+    <div class="card" role="button" aria-label="查看香港升学进修服务" onclick="switchPage('studyPage')">
+      <div class="icon">🎓</div>
+      <h3>香港升学进修</h3>
+      <p>中小学 | 本科硕士 | 留学指导</p>
+    </div>
+    <div class="card" role="button" aria-label="查看香港银行开户服务" onclick="switchPage('bankPage')">
+      <div class="icon">🏦</div>
+      <h3>香港银行开户</h3>
+      <p>中银 | 汇丰 | 众安 | 招商永隆</p>
+    </div>
+    <div class="card" role="button" aria-label="查看香港开公司服务" onclick="switchPage('companyPage')">
+      <div class="icon">🏢</div>
+      <h3>香港开公司</h3>
+      <p>注册 | 做账 | 审计 | 年审</p>
+    </div>
+    <div class="card" role="button" aria-label="查看香港财富管理服务" onclick="switchPage('wealthPage')">
+      <div class="icon">💰</div>
+      <h3>香港财富管理</h3>
+      <p>资产配置 | 理财规划 | 家族信托 | 美元资产</p>
+    </div>
+  </div>
+</div>
+
+<!-- 香港身份规划页面 -->
+<div id="idPage" class="page">
+  <div class="content-page">
+    <h2>香港身份规划</h2>
+    <div class="divider"></div>
+
+    <!-- 高才通计划 -->
+    <div class="item">
+      <h3>高端人才通行证（高才）</h3>
+      <p>高薪/名校快速拿香港身份，审批极快。</p>
+      <button class="btn-primary" onclick="toggle('id1')">查看详情</button>
+      <div id="id1" class="detail">
+        <div style="margin-bottom:10px">
+          <p><strong>A类：年薪250万港币</strong></p>
+          <button class="btn-secondary" onclick="toggleSub('id1a')" style="font-size: 13px; padding: 9px 14px; border-radius: 10px;">查看材料要求</button>
+          <div id="id1a" class="sub-detail">
+            <p>• 收入定义：年薪/综合收入均可</p>
+            <p>• 时间：递交前1年内</p>
+            <p>• 必备材料：公司在职证明、近一年工资流水、个税完税证明、公司营业执照</p>
+            <p>• 无学历要求</p>
+            <div class="renewal-note">续签方式：2+2+3年</div>
+          </div>
+        </div>
+        <div style="margin-bottom:10px">
+          <p><strong>B类：百强大学学士（无工作经验）</strong></p>
+          <button class="btn-secondary" onclick="toggleSub('id1b')" style="font-size: 13px; padding: 9px 14px; border-radius: 10px;">查看认可大学</button>
+          <div id="id1b" class="sub-detail">
+            <p style="font-weight: 600; color: #D92B4B; margin-bottom: 8px;">中国内地认可百强大学（共23所）</p>
+            <div class="uni-list">
+              <p>1. 清华大学</p>
+              <p>2. 北京大学</p>
+              <p>3. 复旦大学</p>
+              <p>4. 浙江大学</p>
+              <p>5. 上海交通大学</p>
+              <p>6. 中国科学技术大学</p>
+              <p>7. 中山大学</p>
+              <p>8. 南京大学</p>
+              <p>9. 华中科技大学</p>
+              <p>10. 武汉大学</p>
+              <p>11. 西安交通大学</p>
+              <p>12. 哈尔滨工业大学</p>
+              <p>13. 中南大学</p>
+              <p>14. 四川大学</p>
+              <p>15. 北京航空航天大学</p>
+              <p>16. 东南大学</p>
+              <p>17. 北京理工大学</p>
+              <p>18. 同济大学</p>
+              <p>19. 中国人民大学</p>
+              <p>20. 北京师范大学</p>
+              <p>21. 南开大学</p>
+              <p>22. 天津大学</p>
+              <p>23. 中国科学院大学</p>
+            </div>
+            <p style="margin-top: 10px; font-weight: 600;">● 申请要求：只需上述院校学士学位+毕业证明，无工作经验要求</p>
+            <div class="renewal-note">续签方式：2+2+3年</div>
+          </div>
+        </div>
+        <div>
+          <p><strong>C类：百强学士 + 3年工作经验</strong></p>
+          <button class="btn-secondary" onclick="toggleSub('id1c')" style="font-size: 13px; padding: 9px 14px; border-radius: 10px;">查看说明</button>
+          <div id="id1c" class="sub-detail">
+            <p>• 毕业院校同B类（含内地及海外百强大学）</p>
+            <p>• 额外要求：近5年内≥3年工作经验</p>
+            <p>• 需提供：工作证明+离职/在职证明+履历</p>
+            <p>• 每年限额10000人</p>
+            <div class="renewal-note">续签方式：2+2+3年</div>
+          </div>
+        </div>
+      </div>
+      <button class="btn-secondary" onclick="toggle('case-high')">查看案例</button>
+      <div id="case-high" class="detail">
+        <div class="case-card">
+          <p><strong>高才A类案例：</strong></p>
+          <p>张先生<span class="highlight">40岁</span>，内地企业高管，近一年年薪<span class="highlight">300万港币</span>。</p>
+          <p>无名校背景，以A类申请高才，<span class="highlight">1个月获批</span>2年签证。</p>
+          <p>无需在港全职工作，维持高端人才身份即可按2+2+3模式续签，<span class="highlight">7年转永居</span>。</p>
+        </div>
+        <div class="case-divider"></div>
+        <div class="case-card">
+          <p><strong>高才B类案例：</strong></p>
+          <p>钱女士<span class="highlight">28岁</span>，清北本科+美国藤校硕士，无香港工作。</p>
+          <p>申请高才B类，<span class="highlight">7天获批</span>，拿到2年签证。</p>
+          <p>赴港入职投行，年薪<span class="highlight">150万港币</span>，工作2年后续签3年，<span class="highlight">7年转永居</span>。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 优才计划 -->
+    <div class="item">
+      <h3>优秀人才计划（优才）</h3>
+      <p>80分起申，无配额限制，一人申请全家获批。</p>
+      <button class="btn-primary" onclick="toggle('id2')">查看评分标准</button>
+      <div id="id2" class="detail">
+        <p style="font-weight: 600; color: #D92B4B; margin-bottom: 10px;">综合计分制评分维度</p>
+        <p>• 年龄：18-39岁30分，40-44岁20分，45-50岁15分</p>
+        <p>• 学历：博士40分，硕士20分，本科10分</p>
+        <p>• 工作经验：10年以上40分，5年以上15分，2年以上5分</p>
+        <p>• 语言能力：中英双语20分，中文/英文10分</p>
+        <p>• 家庭背景：配偶本科5分，子女5分</p>
+        <p>• 行业加分：金融/科技/艺术等稀缺行业30分</p>
+        <div class="renewal-note">续签方式：3+3+2年</div>
+      </div>
+      <button class="btn-secondary" onclick="toggle('case-qual')">查看案例</button>
+      <div id="case-qual" class="detail">
+        <div class="case-card">
+          <p>赵先生<span class="highlight">35岁</span>，内地互联网公司技术总监，硕士学历，年薪<span class="highlight">80万</span>。</p>
+          <p>优才评分<span class="highlight">110分</span>，<span class="highlight">4个月获批</span>，全家拿到香港身份。</p>
+          <p>孩子入读香港国际学校，太太自由在港工作，赵先生保留内地工作，<span class="highlight">7年转永居</span>。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- IANG留学签证 -->
+    <div class="item">
+      <h3>IANG 留学签证</h3>
+      <p>香港读书毕业即可留港工作，低成本拿香港身份。</p>
+      <button class="btn-primary" onclick="toggle('id3')">查看详情</button>
+      <div id="id3" class="detail">
+        <p style="font-weight: 600; color: #D92B4B; margin-bottom: 10px;">核心优势</p>
+        <p>• 门槛低：本科/硕士毕业即可申请</p>
+        <p>• 签证长：毕业获2年无条件逗留签</p>
+        <p>• 工作自由：可在港任意工作/创业</p>
+        <p>• 续签灵活：2+2+3年，满7年转永居</p>
+        <p>• 全家受益：配偶/子女可随行</p>
+        <p>• 成本可控：1年制硕士学费10-30万港币</p>
+        <div class="renewal-note">续签方式：2+2+3年</div>
+      </div>
+      <button class="btn-secondary" onclick="toggle('case-iang')">查看案例</button>
+      <div id="case-iang" class="detail">
+        <div class="case-card">
+          <p>李同学<span class="highlight">24岁</span>，内地双非本科毕业，雅思6.5分，申请香港城市大学硕士。</p>
+          <p>1年毕业后拿到<span class="highlight">2年IANG签证</span>，留港入职金融科技公司，月薪<span class="highlight">3.5万港币</span>。</p>
+          <p>工作2年后顺利续签3年，<span class="highlight">第7年成功转永居</span>。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 投资移民计划 -->
+    <div class="item">
+      <h3>投资移民计划</h3>
+      <p>大额投资快速获取香港身份，适合高净值人群。</p>
+      <button class="btn-primary" onclick="toggle('id4')">查看详情</button>
+      <div id="id4" class="detail">
+        <div style="margin-bottom:10px">
+          <p><strong>投资门槛：</strong></p>
+          <button class="btn-secondary" onclick="toggleSub('id4a')" style="font-size: 13px; padding: 9px 14px; border-radius: 10px;">查看投资要求</button>
+          <div id="id4a" class="sub-detail">
+            <p>• 基础投资：3000万港币（需投放在指定资产）</p>
+            <p>• 资产类别：香港上市公司股票、认可基金/债券、香港房产、存款证/保险产品</p>
+            <p>• 禁止投资：房地产（非住宅）、贵金属、加密货币</p>
+            <div class="renewal-note">续签方式：2+3+3年</div>
+          </div>
+        </div>
+        <div style="margin-bottom:10px">
+          <p><strong>申请条件：</strong></p>
+          <button class="btn-secondary" onclick="toggleSub('id4b')" style="font-size: 13px; padding: 9px 14px; border-radius: 10px;">查看资格要求</button>
+          <div id="id4b" class="sub-detail">
+            <p>• 年满18周岁</p>
+            <p>• 无犯罪记录</p>
+            <p>• 资产证明：3000万港币净资产（需持有不少于2年）</p>
+            <p>• 资金来源证明：合法收入</p>
+          </div>
+        </div>
+        <div>
+          <p><strong>投资优势：</strong></p>
+          <button class="btn-secondary" onclick="toggleSub('id4c')" style="font-size: 13px; padding: 9px 14px; border-radius: 10px;">查看核心优势</button>
+          <div id="id4c" class="sub-detail">
+            <p>• 审批快：6-12个月获批</p>
+            <p>• 无居住要求：获批后无需长期在港居住</p>
+            <p>• 全家获批：配偶+18岁以下子女可一同申请</p>
+            <p>• 资产灵活：投资满7年后可自由赎回</p>
+            <p>• 税务优势：无资本利得税、遗产税</p>
+          </div>
+        </div>
+      </div>
+      <button class="btn-secondary" onclick="toggle('case-invest')">查看案例</button>
+      <div id="case-invest" class="detail">
+        <div class="case-card">
+          <p>陈先生<span class="highlight">45岁</span>，内地企业主，净资产超5000万人民币，无法长期在港居住。</p>
+          <p>投入<span class="highlight">3000万港币</span>购买香港蓝筹股+认可基金，<span class="highlight">8个月获批</span>，全家同步拿身份。</p>
+          <p>对比其他方式，核心优势是<span class="highlight">无居住要求</span>，<span class="highlight">7年后全家转永居</span>。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 香港签证类型对比表 -->
+    <div class="item">
+      <h3>香港签证类型对比</h3>
+      <div class="table-responsive">
+        <table class="compare-full-table">
+          <thead>
+            <tr>
+              <th>签证类型</th>
+              <th>核心好处</th>
+              <th>办理时间</th>
+              <th>续签</th>
+              <th>难易度</th>
+              <th>费用</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>高才通</strong></td>
+              <td>审批最快、门槛清晰、无居住要求</td>
+              <td>2-4个月</td>
+              <td>2+2+3年</td>
+              <td class="easy">极易</td>
+              <td>1-3万港币</td>
+            </tr>
+            <tr>
+              <td><strong>优才计划</strong></td>
+              <td>无投资/雇主要求、一人申请全家获批</td>
+              <td>6-9个月</td>
+              <td>3+3+2年</td>
+              <td class="medium">中等</td>
+              <td>3-5万港币</td>
+            </tr>
+            <tr>
+              <td><strong>IANG签证</strong></td>
+              <td>门槛低、毕业即可申请、留港工作自由</td>
+              <td>3-6个月</td>
+              <td>2+2+3年</td>
+              <td class="easy">容易</td>
+              <td>学费+1-2万</td>
+            </tr>
+            <tr>
+              <td><strong>投资移民</strong></td>
+              <td>无居住要求、审批快、资产保值增值</td>
+              <td>3-6个月</td>
+              <td>2+3+3年</td>
+              <td class="hard">较易</td>
+              <td>3000万+5-10万</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 香港升学进修页面 -->
+<div id="studyPage" class="page">
+  <div class="content-page">
+    <h2>香港升学进修</h2>
+    <div class="divider"></div>
+
+    <!-- 硕士留学 -->
+    <div class="item">
+      <h3>香港硕士留学</h3>
+      <p>1年制，拿IANG，低成本获港身份</p>
+      <button class="btn-primary" onclick="toggle('st1')">查看案例</button>
+      <div id="st1" class="detail">
+        <p><strong>案例：</strong></p>
+        <p>张同学<span class="highlight">25岁</span>，内地双非本科毕业，雅思6.5分；</p>
+        <p>申请香港城市大学硕士，<strong>3个月拿到录取</strong>，学费15万港币；</p>
+        <p><strong>1年顺利毕业</strong>，拿到<strong>2年无条件IANG签证</strong>，留港入职金融公司；</p>
+        <p>工作<strong>2年</strong>后续签，<strong>7年转永居</strong>。</p>
+      </div>
+      <button class="btn-secondary" onclick="toggle('st1-detail')">查看申请详情</button>
+      <div id="st1-detail" class="detail">
+        <p style="font-weight: 600; color: #D92B4B;">2026 QS港八大排名 & 优势专业</p>
+        <p>1. 香港大学（HKU）：第11位 - 医学、法学、商科、建筑</p>
+        <p>2. 香港中文大学（CUHK）：第32位 - 传媒、社科、商科、医学</p>
+        <p>3. 香港科技大学（HKUST）：第44位 - 工科、商科、数据科学</p>
+        <p>4. 香港理工大学（PolyU）：第54位 - 设计、酒店旅游、工程</p>
+        <p>5. 香港城市大学（CityU）：第63位 - 工科、创意媒体、商科</p>
+        <p>6. 香港浸会大学（HKBU）：第244位 - 传媒、商科、中医药</p>
+        <p>7. 香港教育大学（EdUHK）：第530位 - 教育学、心理学</p>
+        <p>8. 岭南大学（Lingnan）：701-710位 - 社科、商科、文化研究</p>
+        <p style="font-weight: 600; color: #D92B4B; margin-top: 10px;">申请材料</p>
+        <p>• 本科毕业证+学位证</p>
+        <p>• 本科成绩单（均分80+）</p>
+        <p>• 英语成绩：雅思6.5+/托福90+</p>
+        <p>• 个人陈述 + 推荐信 + 简历</p>
+      </div>
+    </div>
+
+    <!-- 本科/副学士 -->
+    <div class="item">
+      <h3>本科/副学士</h3>
+      <p>低分跳板，直升香港本科</p>
+      <button class="btn-primary" onclick="toggle('st2')">查看案例</button>
+      <div id="st2" class="detail">
+        <p>李同学<span class="highlight">18岁</span>，高考成绩<strong>二本线以上</strong>，无缘内地重点大学；</p>
+        <p>申请香港岭南大学副学士，<strong>2年GPA 3.8/4.0</strong>，顺利升读香港浸会大学本科；</p>
+        <p><strong>4年总学费40万港币</strong>，毕业拿到<strong>香港本科毕业证</strong>。</p>
+      </div>
+      <button class="btn-secondary" onclick="toggle('st2-detail')">查看升学详情</button>
+      <div id="st2-detail" class="detail">
+        <p style="font-weight: 600; color: #D92B4B;">副学士升本科通过率</p>
+        <p>• 港大/港中文/港科技：10-15%（需GPA 3.5+）</p>
+        <p>• 浸会/岭南/城大：60-70%（GPA 3.0+即可）</p>
+        <p>• 恒生/树仁等院校：80%+（GPA 2.5+基本可录取）</p>
+        <p style="font-weight: 600; color: #D92B4B; margin-top: 10px;">副学士申请要求</p>
+        <p>• 高考成绩：二本线以上</p>
+        <p>• 英语成绩：高考英语90+/雅思5.5+</p>
+        <p>• 需通过面试</p>
+      </div>
+    </div>
+
+    <!-- 中小学插班申请 -->
+    <div class="item">
+      <h3>中小学插班申请</h3>
+      <p>四类学校，衔接DSE/海外</p>
+      <button class="btn-primary" onclick="toggle('st3')">查看案例</button>
+      <div id="st3" class="detail">
+        <p>王女士通过优才拿到香港身份，孩子<span class="highlight">8岁</span>，想入读香港公立小学；</p>
+        <p>协助<strong>选校（3所热门官津学校）</strong>，辅导孩子粤语+英语面试；</p>
+        <p><strong>1个月拿到录取</strong>，孩子入读小二，学费全免。</p>
+      </div>
+      <button class="btn-secondary" onclick="toggle('st3-detail')">查看学校对比</button>
+      <div id="st3-detail" class="detail">
+        <p style="font-weight: 600; color: #D92B4B;">1. 官津中学（388间）</p>
+        <p>• 收费：<strong>完全免费</strong></p>
+        <p>• 课程：本地课程，中文为主，参加DSE</p>
+        <p>• 申请难度：<strong>中等</strong></p>
+        <p style="font-weight: 600; color: #D92B4B;">2. 直资中学（61间）</p>
+        <p>• 收费：约2-5万港币/年</p>
+        <p>• 课程：本地课程+多元选修</p>
+        <p>• 申请难度：<strong>较高</strong></p>
+        <p style="font-weight: 600; color: #D92B4B;">3. 私立学校（28间）</p>
+        <p>• 收费：约5-20万港币/年</p>
+        <p>• 课程：本地/非本地课程灵活</p>
+        <p>• 申请难度：<strong>较易</strong></p>
+        <p style="font-weight: 600; color: #D92B4B;">4. 国际学校（35间）</p>
+        <p>• 收费：约15-30万港币/年</p>
+        <p>• 课程：IB/IGCSE等全英文课程</p>
+        <p>• 申请难度：<strong>较高</strong></p>
+        <p style="font-weight: 600; color: #D92B4B; margin-top: 10px;">插班小贴士</p>
+        <p>• 插班年级：小一至中六均可</p>
+        <p>• 热门学位：<strong>建议提前6-12个月排队</strong></p>
+        <p>• 不建议申请阶段：小五、小六、中五、中六</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 香港银行开户页面 -->
+<div id="bankPage" class="page">
+  <h2 style="font-size: 24px; color: #333; font-weight: 600; margin-bottom: 10px; padding-left: 8px; border-left: 4px solid #D92B4B;">香港银行开户</h2>
+  <div style="height: 3px; background: linear-gradient(to right, #D92B4B, #f8d7dc); margin-bottom: 25px; border-radius: 2px;"></div>
+
+  <!-- 中银香港 -->
+  <div class="item">
+    <h3>中银香港</h3>
+    <p style="color: #666; font-size: 13px;">开户难易度：极难</p>
+    <p style="font-size: 13px; color: #666;">内地客户友好，跨境转账方便</p>
+    <button class="btn-secondary" onclick="toggle('bank1')">查看详情</button>
+    <div id="bank1" class="detail">
+      <p>• 特点：港股交易首选 + 与内地中行互转<span style="color: #D92B4B; font-weight: 700;">免手续费</span></p>
+      <p>• 起存金额：通常 0 或 1000 HKD</p>
+      <p>• 适合人群：需要频繁汇款、投资港股的内地居民</p>
+      <p>• 额外要求：排队久、<span style="color: #D92B4B; font-weight: 700;">审核严</span></p>
+    </div>
+  </div>
+
+  <!-- 汇丰香港 -->
+  <div class="item">
+    <h3>汇丰香港</h3>
+    <p style="color: #666; font-size: 13px;">开户难易度：中等</p>
+    <p style="font-size: 13px; color: #666;">国际大行，全球通用</p>
+    <button class="btn-secondary" onclick="toggle('bank2')">查看详情</button>
+    <div id="bank2" class="detail">
+      <p>• 特点：全球金融通行证，国际转账快，账户管理强</p>
+      <p>• 起存金额：<span style="color: #D92B4B; font-weight: 700;">10,000 HKD</span></p>
+      <p>• 适合人群：有留学需求、环球资金往来的人</p>
+      <p>• 额外要求：3个月平均资产不足1万港币，收取<span style="color: #D92B4B; font-weight: 700;">100港币/月管理费</span></p>
+    </div>
+  </div>
+
+  <!-- 众安银行 -->
+  <div class="item">
+    <h3>众安银行</h3>
+    <p style="color: #666; font-size: 13px;">开户难易度：易</p>
+    <p style="font-size: 13px; color: #666;">全线上虚拟银行，极速开户</p>
+    <button class="btn-secondary" onclick="toggle('bank3')">查看详情</button>
+    <div id="bank3" class="detail">
+      <p>• 特点：<span style="color: #D92B4B; font-weight: 700;">纯线上</span>虚拟银行，足不出户开户</p>
+      <p>• 起存金额：<span style="color: #D92B4B; font-weight: 700;">0 HKD</span></p>
+      <p>• 额外要求：需携带内地同名银行卡</p>
+      <p>• 适合人群：不想跑分行、想快速拿个备用账户的年轻人</p>
+    </div>
+  </div>
+
+  <!-- 招商永隆 -->
+  <div class="item">
+    <h3>招商永隆</h3>
+    <p style="color: #666; font-size: 13px;">开户难易度：中等</p>
+    <p style="font-size: 13px; color: #666;">内地招行亲戚，App操作顺手</p>
+    <button class="btn-secondary" onclick="toggle('bank4')">查看详情</button>
+    <div id="bank4" class="detail">
+      <p>• 特点：招行关联，App操作顺手，证券融资便捷</p>
+      <p>• 起存金额：开户预存 1000 HKD (<span style="color: #D92B4B; font-weight: 700;">需提前APP预约</span>)</p>
+      <p>• 适合人群：习惯招行操作界面、喜欢打新的股民</p>
+      <p>• 额外要求：需提前在"招商永隆一点通"APP预约</p>
+    </div>
+  </div>
+
+  <!-- 开户所需材料 -->
+  <div class="item">
+    <h3>开户所需材料</h3>
+    <p style="margin-bottom: 8px; font-weight: 700; font-size: 14px;">1. 身份证（有效期内）</p>
+    <p style="margin-bottom: 8px; font-weight: 700; font-size: 14px;">2. 港澳通行证/护照（含有效签注）</p>
+    <p style="margin-bottom: 8px; font-weight: 700; font-size: 14px;">3. 入境小白条（过关时打印，务必保留）</p>
+  </div>
+
+  <!-- 开户核心优势 -->
+  <div class="item">
+    <h3>香港开户核心优势</h3>
+    <p style="margin-bottom: 8px;">• <strong>无外汇限制：</strong>可自由兑换外币，无额度限制</p>
+    <p style="margin-bottom: 8px;">• <strong>全球收钱：</strong>海外客户打款直接收，不用申报</p>
+    <p style="margin-bottom: 8px;">• <strong>理财灵活：</strong>能买港股/美股/香港保险，选择多</p>
+    <p>• <strong>省钱：</strong>无利息税、资本利得税</p>
+  </div>
+</div>
+
+<!-- 香港开公司页面 -->
+<div id="companyPage" class="page">
+  <h2 style="font-size: 24px; color: #333; font-weight: 600; margin-bottom: 10px; padding-left: 8px; border-left: 4px solid #D92B4B;">香港公司业务</h2>
+  <div style="height: 3px; background: linear-gradient(to right, #D92B4B, #f8d7dc); margin-bottom: 25px; border-radius: 2px;"></div>
+
+  <!-- 公司注册 -->
+  <div class="item">
+    <h3>公司注册</h3>
+    <p><span style="font-weight: 600;">1人即可注册，全程代办</span>｜适合国际贸易/投资控股</p>
+    <button class="btn-secondary" onclick="toggle('register')">查看注册流程</button>
+    <div id="register" class="detail">
+      <p>1. 公司名称查册（确认无重名，建议准备3-5个备选）</p>
+      <p>2. 确认注册信息：注册资本（通常<span style="color: #D92B4B; font-weight: 700;">1万港币</span>起，无验资要求）</p>
+      <p>3. 提交注册文件（NC1表格、章程等法定文件）</p>
+      <p>4. 香港公司注册处审批（常规3-5个工作日）</p>
+      <p>5. 领取<span style="color: #D92B4B; font-weight: 700;">商业登记证、公司注册证书</span>及全套印章</p>
+    </div>
+  </div>
+
+  <!-- 银行开户 -->
+  <div class="item">
+    <h3>银行开户</h3>
+    <p><span style="font-weight: 600;">全球收付款，无外汇管制</span>｜资金自由划转</p>
+    <button class="btn-secondary" onclick="toggle('company-bank')">查看开户材料</button>
+    <div id="company-bank" class="detail">
+      <p>• <strong>公司文件：</strong>注册证书、商业登记证、章程、周年申报表</p>
+      <p>• <strong>董事文件：</strong>护照/港澳通行证、身份证、有效地址证明</p>
+      <p>• <strong>业务证明：</strong>采购/销售合同、提单、上下游合作意向书</p>
+      <p>• <strong>个人流水：</strong>近6个月个人银行流水</p>
+    </div>
+  </div>
+
+  <!-- 做账审计 -->
+  <div class="item">
+    <h3>做账审计</h3>
+    <p><span style="font-weight: 600;">正规做账报税，合法税务筹划</span>｜降低企业运营成本</p>
+    <button class="btn-secondary" onclick="toggle('tax')">查看税务优势</button>
+    <div id="tax" class="detail">
+      <p>• 无增值税、消费税、营业税，仅征<span style="color: #D92B4B; font-weight: 700;">利得税</span></p>
+      <p>• 地域征税原则：仅对<span style="color: #D92B4B; font-weight: 700;">香港本地利润</span>征税</p>
+      <p>• 首<span style="color: #D92B4B; font-weight: 700;">200万港币</span>利润税率仅 <span style="color: #D92B4B; font-weight: 700;">8.25%</span></p>
+      <p>• 股息收入免税，资本增值免税</p>
+      <p>• 核心优势：离岸收入可申请<span style="color: #D92B4B; font-weight: 700;">海外利得税豁免</span></p>
+    </div>
+  </div>
+
+  <!-- 公司年审 -->
+  <div class="item">
+    <h3>公司年审</h3>
+    <p><span style="font-weight: 600;">每年必办，维持公司合规</span>｜逾期高额罚款</p>
+    <button class="btn-secondary" onclick="toggle('annual')">查看详情</button>
+    <div id="annual" class="detail">
+      <p>• <strong>商业登记证续期</strong>（每年更新）</p>
+      <p>• <strong>周年申报表（NAR1）</strong>递交</p>
+      <p>• 注册地址续期</p>
+      <p>• 法定秘书服务</p>
+      <p style="color: #D92B4B; font-weight: 700;">⚠️ 逾期处罚：首月罚款约1400港币，每月递增</p>
+    </div>
+  </div>
+</div>
+
+<!-- 香港财富管理页面 -->
+<div id="wealthPage" class="page">
+  <h2 style="font-size: 24px; color: #333; font-weight: 600; margin-bottom: 10px; padding-left: 8px; border-left: 4px solid #D92B4B;">香港财富管理</h2>
+  <div style="height: 3px; background: linear-gradient(to right, #D92B4B, #f8d7dc); margin-bottom: 25px; border-radius: 2px;"></div>
+
+  <!-- 香港储蓄险 -->
+  <div class="item">
+    <h3>香港储蓄险</h3>
+    <p style="font-size: 14px; color: #D92B4B; font-weight: 600;">长期复利<span style="color: #D92B4B; font-weight: 700;">6.5%</span> | 多币种 | 财富定向传承</p>
+    <button class="btn-secondary" onclick="toggle('saving')">查看核心优势</button>
+    <div id="saving" class="detail">
+      <p>• <strong>收益稳健：</strong>长期年化6.5%复利</p>
+      <p>• <strong>多币自由：</strong>支持<span style="color: #D92B4B; font-weight: 700;">9种货币</span>切换</p>
+      <p>• <strong>回本更快：</strong><span style="color: #D92B4B; font-weight: 700;">第7年即可回本</span></p>
+      <p>• <strong>传承灵活：</strong><span style="color: #D92B4B; font-weight: 700;">无限次变更</span>受保人</p>
+      <p>• <strong>保单分拆：</strong>可<span style="color: #D92B4B; font-weight: 700;">拆分为多份</span>，分配给多位受益人</p>
+    </div>
+  </div>
+
+  <!-- 香港投连险 -->
+  <div class="item">
+    <h3>香港投连险</h3>
+    <p style="font-size: 14px; color: #D92B4B; font-weight: 600;">百年友邦资管 | 全球多元配置 | 高现金流派息</p>
+    <button class="btn-secondary" onclick="toggle('ilp')">查看核心优势</button>
+    <div id="ilp" class="detail">
+      <p>• <strong>百年资管：</strong>友邦百年投资团队护航</p>
+      <p>• <strong>全球配置：</strong>覆盖<span style="color: #D92B4B; font-weight: 700;">50+国家/地区</span></p>
+      <p>• <strong>稳健增值：</strong>长期<span style="color: #D92B4B; font-weight: 700;">7%-9%</span>年化</p>
+      <p>• <strong>月度派息：</strong>每月稳定现金流，被动收入神器</p>
+    </div>
+  </div>
+
+  <!-- 跨境配置建议 -->
+  <div class="item">
+    <h3>跨境配置建议</h3>
+    <p>低风险稳赚，高风险多赚</p>
+    <button class="btn-secondary" onclick="toggle('allocation')">查看配置方案</button>
+    <div id="allocation" class="detail">
+      <p>• <strong>保守型：</strong>70%储蓄险 + 30%投连险</p>
+      <p>• <strong>平衡型：</strong>50%储蓄险 + 30%投连险 + 20%美元存款</p>
+      <p>• <strong>进取型：</strong>40%投连险 + 40%储蓄险 + 20%另类资产</p>
+    </div>
+  </div>
+
+  <!-- 关于友邦保险 -->
+  <div class="item">
+    <h3>关于友邦保险</h3>
+    <p>百年实力 | 稳健可靠</p>
+    <button class="btn-secondary" onclick="toggle('aia')">了解友邦实力</button>
+    <div id="aia" class="detail">
+      <p>• 创立于<span style="color: #D92B4B; font-weight: 700;">1919年</span>，亚太经营超<span style="color: #D92B4B; font-weight: 700;">105年</span></p>
+      <p>• 恒生指数成分股，泛亚最大上市寿险集团</p>
+      <p>• 穆迪<span style="color: #D92B4B; font-weight: 700;">Aa2</span>、标普<span style="color: #D92B4B; font-weight: 700;">AA-</span>、惠誉<span style="color: #D92B4B; font-weight: 700;">AA</span></p>
+      <p>• 偿付能力充足率<span style="color: #D92B4B; font-weight: 700;">219%</span></p>
+      <p>• 管理资产超<span style="color: #D92B4B; font-weight: 700;">3280亿美元</span></p>
+    </div>
+  </div>
+</div>
+
+<!-- 香港保险页面 -->
+<div id="insurancePage" class="page">
+  <div class="section-title" style="font-size: 18px;">香港保险</div>
+  <div style="height: 2px; background: linear-gradient(to right, #D92B4B, #f8d7dc); margin-bottom: 16px; border-radius: 1px;"></div>
+
+  <!-- 1. 重疾险 -->
+  <div class="fold-card">
+    <button class="fold-btn" onclick="toggleFold('fold1')" aria-expanded="false">
+      <div class="fold-btn-left">
+        <div class="fold-icon">🏥</div>
+        <span class="fold-title">重疾险</span>
+      </div>
+      <span class="fold-arrow">›</span>
+    </button>
+    <div id="fold1" class="fold-content">
+      <div class="simple-desc">生大病赔一笔钱，没生病能分红增值，美元保单抗通胀，退保也能取钱！</div>
+      <div class="feature-list">
+        <div class="feature-item"><span class="feature-dot">•</span>113种病都保，从小毛病到癌症、中风都管</div>
+        <div class="feature-item"><span class="feature-dot">•</span><strong>美元保单+每年分红</strong>，保额越涨越多，抗通胀</div>
+        <div class="feature-item"><span class="feature-dot">•</span>癌症复发能多次赔，看病不愁钱</div>
+        <div class="feature-item"><span class="feature-dot">•</span>没出险可退保取钱，相当于给自己存笔养老钱</div>
+        <div class="feature-item"><span class="feature-dot">•</span>比内地便宜一半，不用体检就能买高保额</div>
+      </div>
+      <button class="case-btn" onclick="toggleCase('case1')" aria-expanded="false">实际案例</button>
+      <div id="case1" class="case-content">
+        <p>30岁王先生，每年交2万，买了<strong>100万保额美元重疾险</strong>，交20年。</p>
+        <p>• 保单每年有<strong>分红增值</strong>，55岁时保额已涨到180万；</p>
+        <p>• 查出肺癌后，一次性赔<strong>180万美金等值人民币</strong>；</p>
+        <p>• 后来癌症复发，又赔了80万，多次赔付+分红让保障越用越足；</p>
+        <p>• 要是没生病，60岁后可<strong>退保取分红</strong>，能拿一笔钱补充养老金。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 储蓄险/教育金/养老金 -->
+  <div class="fold-card">
+    <button class="fold-btn" onclick="toggleFold('fold2')" aria-expanded="false">
+      <div class="fold-btn-left">
+        <div class="fold-icon">💰</div>
+        <span class="fold-title">储蓄险/教育金/养老金</span>
+      </div>
+      <span class="fold-arrow">›</span>
+    </button>
+    <div id="fold2" class="fold-content">
+      <div class="simple-desc">给孩子存学费、给自己存养老金，钱自己会长大！</div>
+      <div class="feature-list">
+        <div class="feature-item"><span class="feature-dot">•</span>钱越存越多，9年就能翻一倍</div>
+        <div class="feature-item"><span class="feature-dot">•</span>美金存钱，不怕汇率变，全球都能用</div>
+        <div class="feature-item"><span class="feature-dot">•</span>孩子上学、自己养老、创业都能取</div>
+        <div class="feature-item"><span class="feature-dot">•</span>能传给孩子，不用交税，财富代代传</div>
+      </div>
+      <button class="case-btn" onclick="toggleCase('case2')" aria-expanded="false">实际案例</button>
+      <div id="case2" class="case-content" style="font-size: 13px; line-height: 1.5;">
+        <p><strong>0岁宝宝教育金+养老金规划（年存2万美金，存5年）</strong></p>
+        <p>• 总投入：<strong>10万美金</strong></p>
+        <p>• 18-21岁（大学）：每年提取<strong>2万美金</strong></p>
+        <p>• 32岁（婚嫁/创业）：提取<strong>12万美金</strong></p>
+        <p>• 65-85岁（养老）：每年提取<strong>18万美金</strong></p>
+        <p>• 100岁（传承）：账户剩余<strong>514万美金</strong></p>
+        <p>• 总领取：<strong>912万美金</strong>，是总投入的<strong>91倍+</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. 医疗险 -->
+  <div class="fold-card">
+    <button class="fold-btn" onclick="toggleFold('fold3')" aria-expanded="false">
+      <div class="fold-btn-left">
+        <div class="fold-icon">🏥</div>
+        <span class="fold-title">医疗险</span>
+      </div>
+      <span class="fold-arrow">›</span>
+    </button>
+    <div id="fold3" class="fold-content">
+      <div class="simple-desc">生病住院不花钱，私立医院、出国治疗都能报！</div>
+      <div class="feature-list">
+        <div class="feature-item"><span class="feature-dot">•</span>每年能报2000万+，一辈子不限额</div>
+        <div class="feature-item"><span class="feature-dot">•</span>私立医院、国际部、海外医院随便选</div>
+        <div class="feature-item"><span class="feature-dot">•</span>不用自己垫钱，保险公司直接给医院结账</div>
+        <div class="feature-item"><span class="feature-dot">•</span>进口靶向药、贵的治疗都能报</div>
+      </div>
+      <button class="case-btn" onclick="toggleCase('case3')" aria-expanded="false">实际案例</button>
+      <div id="case3" class="case-content">
+        <p>45岁李女士，每年交1.2万港币，买了香港高端医疗险。</p>
+        <p>• 查出肺癌，想住协和国际部，用<strong>进口靶向药</strong>；</p>
+        <p>• 香港保险直接给医院结账，<strong>111万治疗费自己一分没花</strong>；</p>
+        <p>• 后续还要做<strong>质子重离子治疗</strong>，一辈子不限额。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. 意外险 -->
+  <div class="fold-card">
+    <button class="fold-btn" onclick="toggleFold('fold4')" aria-expanded="false">
+      <div class="fold-btn-left">
+        <div class="fold-icon">⚠️</div>
+        <span class="fold-title">意外险</span>
+      </div>
+      <span class="fold-arrow">›</span>
+    </button>
+    <div id="fold4" class="fold-content">
+      <div class="simple-desc">交通、户外出事都保，看病报销，住院还给钱！</div>
+      <div class="feature-list">
+        <div class="feature-item"><span class="feature-dot">•</span>坐车、爬山、意外身故都保</div>
+        <div class="feature-item"><span class="feature-dot">•</span>全球都能保，出国不用额外买保险</div>
+        <div class="feature-item"><span class="feature-dot">•</span>看病不用自己先花钱，花多少报多少</div>
+        <div class="feature-item"><span class="feature-dot">•</span>一年才1200，花小钱扛大风险</div>
+      </div>
+      <button class="case-btn" onclick="toggleCase('case4')" aria-expanded="false">实际案例</button>
+      <div id="case4" class="case-content">
+        <p>35岁张先生，每年才交1200港币，买了香港意外险。</p>
+        <p>• 出国出差车祸骨折，在国外看病花了8万，<strong>全球都能报</strong>；</p>
+        <p>• 住院15天，每天给<strong>800块津贴</strong>，一共1.2万；</p>
+        <p>• 小到检查费、药费都能报，不用自己先垫钱。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. 人寿险 -->
+  <div class="fold-card">
+    <button class="fold-btn" onclick="toggleFold('fold5')" aria-expanded="false">
+      <div class="fold-btn-left">
+        <div class="fold-icon">👨‍👩‍👧‍👦</div>
+        <span class="fold-title">人寿险</span>
+      </div>
+      <span class="fold-arrow">›</span>
+    </button>
+    <div id="fold5" class="fold-content">
+      <div class="simple-desc">家里顶梁柱不在了，给家人留一笔钱，房贷、学费有着落！</div>
+      <div class="feature-list">
+        <div class="feature-item"><span class="feature-dot">•</span>100万美金不用体检就能买，额度高</div>
+        <div class="feature-item"><span class="feature-dot">•</span>比内地便宜不少，同样钱买更高保障</div>
+        <div class="feature-item"><span class="feature-dot">•</span>美金赔付，钱更值钱，安全感足</div>
+        <div class="feature-item"><span class="feature-dot">•</span>直接留给家人，还完房贷、养大小孩</div>
+      </div>
+      <button class="case-btn" onclick="toggleCase('case5')" aria-expanded="false">实际案例</button>
+      <div id="case5" class="case-content">
+        <p>35岁王先生是家里顶梁柱，每年交2.2万，买了100万美金的香港人寿险。</p>
+        <p>• 不幸出意外走了，家人直接拿到<strong>100万美金</strong>，美金值钱；</p>
+        <p>• 先还清了<strong>500万房贷</strong>，孩子上学的钱也够了；</p>
+        <p>• 老婆以后生活也有保障，就算人不在了，也能护家人一世安稳。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. 投资相连保险 -->
+  <div class="fold-card">
+    <button class="fold-btn" onclick="toggleFold('fold6')" aria-expanded="false">
+      <div class="fold-btn-left">
+        <div class="fold-icon">📈</div>
+        <span class="fold-title">投资相连保险</span>
+      </div>
+      <span class="fold-arrow">›</span>
+    </button>
+    <div id="fold6" class="fold-content">
+      <div class="simple-desc">想投资美股、基金又不懂？保险帮你投，还带保障！</div>
+      <div class="feature-list">
+        <div class="feature-item"><span class="feature-dot">•</span>全球基金随便选，美股、科技、医疗都能投</div>
+        <div class="feature-item"><span class="feature-dot">•</span>市场好就多赚，不好就转保守，灵活调整</div>
+        <div class="feature-item"><span class="feature-dot">•</span>又能投资赚钱，又有人身保障，一举两得</div>
+        <div class="feature-item"><span class="feature-dot">•</span>不用自己盯盘，懒人也能全球投资</div>
+      </div>
+      <button class="case-btn" onclick="toggleCase('case6')" aria-expanded="false">实际案例</button>
+      <div id="case6" class="case-content">
+        <p>30岁刘先生，每年存2万美金，存5年，买了香港投连险。</p>
+        <p>• 想投<strong>美股科技股</strong>，保险帮着操作，不用自己盯盘；</p>
+        <p>• 10年账户就有28万美金，20年涨到65万；</p>
+        <p>• 市场不好时能转成稳当的基金，还带<strong>人寿保障</strong>。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 主页底部导航 -->
+<div class="bottom-nav" id="homeNav">
+  <button class="contact-btn" id="contactBtn">📞 联系Mona</button>
+</div>
+
+<!-- 其他页面底部导航（返回主页） -->
+<div class="bottom-nav" id="otherNav" style="display: none;">
+  <button class="home-btn" onclick="switchPage('homePage')">返回主页</button>
+</div>
+
+<!-- 微信联系方式 -->
+<div class="wechat-info" id="wechatInfo">
+  <span>微信：</span>
+  <strong>luliu0078</strong>
+</div>
+
+<script>
+// 页面切换功能
+function switchPage(pageId) {
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+  });
+  document.getElementById(pageId).classList.add('active');
+  
+  const homeNav = document.getElementById('homeNav');
+  const otherNav = document.getElementById('otherNav');
+  const wechatInfo = document.getElementById('wechatInfo');
+  
+  if (pageId === 'homePage') {
+    homeNav.style.display = 'flex';
+    otherNav.style.display = 'none';
+    wechatInfo.style.display = 'none';
+    wechatInfo.classList.remove('show');
+    contactBtn.innerHTML = '📞 联系Mona';
+  } else {
+    homeNav.style.display = 'none';
+    otherNav.style.display = 'flex';
+    wechatInfo.style.display = 'none';
+    wechatInfo.classList.remove('show');
+  }
+  window.scrollTo(0, 0);
+}
+
+// 折叠卡片展开/收起
+function toggleFold(id) {
+  const content = document.getElementById(id);
+  const btn = content.previousElementSibling;
+  const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+  btn.setAttribute('aria-expanded', !isExpanded);
+  content.style.display = isExpanded ? 'none' : 'block';
+}
+
+// 案例展开/收起
+function toggleCase(id) {
+  const content = document.getElementById(id);
+  const btn = content.previousElementSibling;
+  const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+  btn.setAttribute('aria-expanded', !isExpanded);
+  if (!isExpanded) {
+    setTimeout(() => content.classList.add('show'), 10);
+  } else {
+    content.classList.remove('show');
+    setTimeout(() => content.style.display = 'none', 300);
+  }
+}
+
+// 详情展开/收起
+function toggle(id) {
+  const el = document.getElementById(id);
+  const isExpanded = el.classList.contains('show');
+  if (isExpanded) {
+    el.classList.remove('show');
+    setTimeout(() => { el.style.display = 'none'; }, 300);
+  } else {
+    el.style.display = 'block';
+    setTimeout(() => { el.classList.add('show'); }, 10);
+  }
+}
+
+// 子详情展开/收起
+function toggleSub(id) {
+  const el = document.getElementById(id);
+  const isExpanded = el.classList.contains('show');
+  if (isExpanded) {
+    el.classList.remove('show');
+    setTimeout(() => { el.style.display = 'none'; }, 300);
+  } else {
+    el.style.display = 'block';
+    setTimeout(() => { el.classList.add('show'); }, 10);
+  }
+}
+
+// 联系按钮显示/隐藏微信
+let contactBtn = null;
+let wechatInfo = null;
+
+function initContactButton() {
+  if (!contactBtn) {
+    contactBtn = document.getElementById('contactBtn');
+  }
+  if (!wechatInfo) {
+    wechatInfo = document.getElementById('wechatInfo');
+  }
+  
+  contactBtn.addEventListener('click', function() {
+    wechatInfo.classList.toggle('show');
+    if (wechatInfo.classList.contains('show')) {
+      this.innerHTML = '📞 收起联系方式';
+    } else {
+      this.innerHTML = '📞 联系Mona';
+    }
+  });
+}
+
+// 页面加载初始化
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.detail, .sub-detail').forEach(el => {
+    el.style.display = 'none';
+  });
+  
+  // 初始化联系按钮
+  initContactButton();
+});
+</script>
+</body>
+</html>
